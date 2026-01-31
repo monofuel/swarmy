@@ -1,7 +1,11 @@
-# You can use this nim template to jump start your nim library or project.
+# Swarmy
 
-This template includes:
-* MIT licence
-* src directory and a private common.nim
-* test directory
-* GitHub Actions to run the tests on GitHub
+- nim-first MPI like library for distributed computing
+
+- designed for use with:
+  - npsh https://gitea.solution-nine.monofuel.dev/monofuel/npsh (distributed shell)
+  - hippo https://gitea.solution-nine.monofuel.dev/monofuel/hippo (GPU programming library)
+
+
+- [ ] implement basic MPI for multithreading on a single host
+- [ ] implement basic MPI for distributed computing with npsh on remote hosts
