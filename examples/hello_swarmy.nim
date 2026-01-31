@@ -1,19 +1,19 @@
-import swarmy
+# nim r src/swarmy_run.nim -np 8 examples/hello_swarmy
+import os, strutils, swarmy
 
 proc main() =
-  # Initialize the Swarmy environment
   swarmy.init()
 
-  # Get the number of processes
-  let worldSize = swarmy.commSize(swarmy.worldComm)
+  # Fallback to env vars (set by launcher) or defaults
+  let worldRank = parseInt(getEnv("SWARMY_RANK", "0"))
+  let worldSize = parseInt(getEnv("SWARMY_SIZE", "1"))
 
-  # Get the rank of the process
-  let worldRank = swarmy.commRank(swarmy.worldComm)
+  # Override with comm queries if swarmy supports native discovery
+  # let worldSize = swarmy.commSize(swarmy.worldComm)
+  # let worldRank = swarmy.commRank(swarmy.worldComm)
 
-  # Print a hello message from each process
   echo "Hello from process ", worldRank, " out of ", worldSize, "!"
 
-  # Finalize the Swarmy environment
   swarmy.finalize()
 
 when isMainModule:

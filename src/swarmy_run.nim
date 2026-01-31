@@ -1,11 +1,43 @@
+# swarmy_run - like mpirun for swarmy
+# Launches multiple processes with SWARMY_RANK and SWARMY_SIZE environment variables
+
+import os, osproc, strutils, sequtils, strtabs
+
+proc main() =
+  var np = 4
+  var program = paramStr(paramCount())
+
+  # Parse command line arguments
+  for i in 1..<paramCount():
+    let arg = paramStr(i)
+    if arg.startsWith("-np"):
+      np = parseInt(paramStr(i+1))
+
+  # For now, just the program name (no extra args handling)
+  if paramCount() < 2:
+    echo "Usage: swarmy_run -np <num_processes> <program>"
+    quit(1)
+
+  # Launch processes sequentially for now (could be made parallel)
+  for rank in 0..<np:
+    var env = newStringTable()
+    env["SWARMY_RANK"] = $rank
+    env["SWARMY_SIZE"] = $np
+    let procArgs = if paramCount() > 2: commandLineParams()[2..^1] else: @[]
+    let output = execProcess(program, args=procArgs, env=env, options={poUsePath})
+    echo output.strip()
+
+when isMainModule:
+  main()
+
+
+
+# TODO figure out multiple hosts with npsh
+
 # swarmy run is like mpirun
 # nim r src/swarmy_run.nim --hosts mjolnir,high-steel --command "nim r examples/hello_swarmy.nim"
 
 # TODO
-
-when isMainModule:
-  echo "TODO do the stuff"
-
 
 # TODO I currently don't have a shared filesystem. perhaps I could build file copying into npsh?
 
