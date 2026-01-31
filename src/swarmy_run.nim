@@ -41,37 +41,36 @@ when isMainModule:
 
 # maybe kinda like this?
 
-# import os, osproc, strutils, sequtils
+# import osproc, strutils, sequtils
 
 # proc main() =
-#   # Parse args (simplified; use argparse or similar for real)
-#   var np = 4  # Default -np
-#   var hostfile = "machines"
-#   var program = paramStr(paramCount())  # Last arg is the program to run
+#   # Parse args similar to above
+#   var np = 4
+#   var useAll = false
+#   var hosts = ""  # Or read from ~/.npsh if not specified
+#   var program = paramStr(paramCount())
 #   for i in 1..<paramCount():
 #     let arg = paramStr(i)
 #     if arg.startsWith("-np"): np = parseInt(paramStr(i+1))
-#     elif arg.startsWith("-hostfile"): hostfile = paramStr(i+1)
+#     elif arg == "-a": useAll = true
+#     elif arg.startsWith("-hosts"): hosts = paramStr(i+1)
 
-#   # Read hostfile: [host] or [host slots=N]
-#   var hosts: seq[tuple[host: string, slots: int]] = @[]
-#   for line in lines(hostfile):
-#     let parts = line.split()
-#     let host = parts[0]
-#     var slots = 1
-#     if parts.len > 1 and parts[1].startsWith("slots="): slots = parseInt(parts[1].split('=')[1])
-#     hosts.add((host, slots))
+#   # If using tags (e.g., select GPU hosts), could query npsh for host list first
+#   # Hypothetical: let hostList = execProcess("npsh --list-hosts --tag=gpu")
 
-#   # Assign ranks across hosts (simple round-robin for now)
 #   var rank = 0
-#   for (host, slots) in hosts:
-#     for _ in 0..<slots:
-#       if rank >= np: break
-#       # Set env vars and launch via SSH
-#       let cmd = "ssh " & host & " 'SWARMY_RANK=" & $rank & " SWARMY_SIZE=" & $np &
-#                 " " & program & " " & join(commandLineParams()[3..^1], " ") & "'"
-#       discard execCmd(cmd)  # Run in background? Use startProc for async if needed
-#       rank.inc
+#   # For simplicity, assume we launch one process per host invocation; adjust for slots
+#   while rank < np:
+#     # Build npsh command: use -a or specific hosts
+#     var npshCmd = "npsh "
+#     if useAll: npshCmd &= "-a "
+#     elif hosts != "": npshCmd &= hosts & " "
+#     npshCmd &= "-p "  # Prefix output with host for clarity
+#     # Set env vars per rank (assuming npsh supports --env)
+#     npshCmd &= "--env \"SWARMY_RANK=" & $rank & ";SWARMY_SIZE=" & $np & "\" "
+#     npshCmd &= program & " " & join(commandLineParams()[3..^1], " ")  # Pass extra args
 
-# when isMainModule:
-#   main()
+#     discard execCmd(npshCmd)  # Or startProc for parallel launches
+#     rank.inc  # In reality, loop over hosts/slots to assign multiple ranks
+
+# when isMainModule: main()
