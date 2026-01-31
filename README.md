@@ -1,5 +1,7 @@
 # Swarmy
 
+WARNING: very experimental and very work in progress!
+
 - nim-first MPI like library for distributed computing
 
 - designed for use with:
@@ -7,7 +9,7 @@
   - hippo https://gitea.solution-nine.monofuel.dev/monofuel/hippo (GPU programming library)
 
 
-- [ ] implement basic MPI for multithreading on a single host
+- [x] implement basic MPI for multithreading on a single host
 - [ ] implement basic MPI for distributed computing with npsh on remote hosts
 
 - npsh and ~/.npsh will be assumed as the default hostfile.
