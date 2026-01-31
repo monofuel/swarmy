@@ -62,6 +62,9 @@ when isMainModule:
 #   # For simplicity, assume we launch one process per host invocation; adjust for slots
 #   while rank < np:
 #     # Build npsh command: use -a or specific hosts
+
+# TODO I think we should import npsh and use it directly. that would also make it easy to read npsh config and tags.
+
 #     var npshCmd = "npsh "
 #     if useAll: npshCmd &= "-a "
 #     elif hosts != "": npshCmd &= hosts & " "
