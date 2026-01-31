@@ -1,0 +1,7 @@
+nimTitle	swarmy	swarmy.html	module src/swarmy		0
+nim	Comm	swarmy.html#Comm	object Comm		9
+nim	worldComm	swarmy.html#worldComm	var worldComm		13
+nim	init	swarmy.html#init	proc init()		15
+nim	finalize	swarmy.html#finalize	proc finalize()		23
+nim	commSize	swarmy.html#commSize,Comm	proc commSize(comm: Comm): int		27
+nim	commRank	swarmy.html#commRank,Comm	proc commRank(comm: Comm): int		31
